@@ -1,7 +1,7 @@
 {
   "name": "01-traductor",
-  "version": "1.0.0",
-  "description": "proyecto de traducciones usando Javascript y el api de openai",
+  "version": "1.0.1",
+  "description": "proyecto de traducciones usando Javascript y el api de openai — v1.0.1 responsive y modo claro/oscuro",
   "license": "MIT",
   "author": "Enrique Diaz",
   "type": "module",

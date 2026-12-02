@@ -1,3 +1,37 @@
+const THEME_KEY = "traductor-theme";
+
+function getPreferredTheme() {
+    const saved = localStorage.getItem(THEME_KEY);
+    if (saved === "light" || saved === "dark") return saved;
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
+function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    const toggle = document.getElementById("themeToggle");
+    if (!toggle) return;
+    const nextLabel = theme === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro";
+    toggle.setAttribute("aria-label", nextLabel);
+    toggle.setAttribute("title", nextLabel);
+}
+
+applyTheme(getPreferredTheme());
+
+const themeToggle = document.getElementById("themeToggle");
+if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+        const next = current === "dark" ? "light" : "dark";
+        localStorage.setItem(THEME_KEY, next);
+        applyTheme(next);
+    });
+}
+
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (event) => {
+    if (localStorage.getItem(THEME_KEY)) return;
+    applyTheme(event.matches ? "dark" : "light");
+});
+
 let translateButton = document.querySelector("#translateButton");
 const input = document.getElementById("inputText");
 

@@ -1,9 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem("traductor-theme");
+                var theme = saved === "light" || saved === "dark"
+                    ? saved
+                    : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+                document.documentElement.setAttribute("data-theme", theme);
+            } catch (e) {}
+        })();
+    </script>
     <link rel="stylesheet" href="./assets/css/styles.css">
     <script src="./assets/js/main.js" defer></script>
     <link rel="icon" type="image/png" href="./assets/img/icon_translate.png">
@@ -12,21 +24,38 @@
 
 <body>
     <header class="chat__header">
-        <img class="header__icon" src="./assets/img/icon_translate.png" />
-        <h1 class="header__title">Chat de Traducciones</h1>
+        <div class="header__brand">
+            <img class="header__icon" src="./assets/img/icon_translate.png" alt="Traductor" />
+            <h1 class="header__title">Chat de Traducciones</h1>
+        </div>
+        <button
+            type="button"
+            id="themeToggle"
+            class="theme-toggle"
+            aria-label="Cambiar a modo oscuro"
+            title="Cambiar tema"
+        >
+            <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true">🌙</span>
+            <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true">☀️</span>
+        </button>
     </header>
 
-    <section class="chat">
-
-        <div class="chat__messages">
+    <main class="chat">
+        <div class="chat__messages" aria-live="polite">
             <!--Cargar los mensajes-->
         </div>
 
         <div class="chat__input-group">
-            <input type="text" id="inputText" class="chat__input" placeholder="¿Que quieres traducir hoy?">
+            <input
+                type="text"
+                id="inputText"
+                class="chat__input"
+                placeholder="¿Qué quieres traducir hoy?"
+                autocomplete="off"
+            >
 
             <div class="chat__inputs">
-                <select id="targetLang" class="chat__select">
+                <select id="targetLang" class="chat__select" aria-label="Idioma de destino">
                     <option value="ingles">Inglés</option>
                     <option value="español">Español</option>
                     <option value="frances">Francés</option>
@@ -83,11 +112,11 @@
                     <option value="quechua">Quechua</option>
                     <option value="guarani">Guaraní</option>
                 </select>
-                
-                <button id="translateButton" class="chat__button">Traducir</button>
+
+                <button id="translateButton" class="chat__button" type="button">Traducir</button>
             </div>
-        
-        </div>            
+        </div>
+    </main>
 </body>
 
 </html>
