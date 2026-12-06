@@ -1,3 +1,5 @@
+
+const userId = Date.now() + Math.floor(777 + Math.random() * 7000); // Generar un ID único para el usuario 
 const THEME_KEY = "traductor-theme";
 
 function getPreferredTheme() {
@@ -32,7 +34,7 @@ window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (ev
     applyTheme(event.matches ? "dark" : "light");
 });
 
-let translateButton = document.querySelector("#translateButton");
+let sendButton = document.querySelector("#sendButton");
 const input = document.getElementById("inputText");
 
   // 1. Escuchar cuando se presiona una tecla dentro del input
@@ -41,28 +43,26 @@ const input = document.getElementById("inputText");
     if (event.key === "Enter") {
       // Evita que se recargue la página si el input está dentro de un <form>
       event.preventDefault(); 
-      
+      console.log("presiono enter:", input);
       // 3. Disparar el clic del botón
-      translateButton.click();
+      sendButton.click();
     }
   });
 
-translateButton.addEventListener("click", async() => {
+sendButton.addEventListener("click", async() => {
 
-    let inputText = document.querySelector("#inputText");
 
-    // Valor a traducir
-    const text = inputText.value.trim();
 
-    // Lenguaje de destino
-    const targetLang = document.querySelector("#targetLang").value;
+    let inputText = document.querySelector("#inputText").value.trim();
 
-    if(!text) return false;
+    if(!inputText) return false;
+
+
 
     // Meter el mensaje del usuario a la caja de mensajes
     const userMessage = document.createElement("div");
     userMessage.className = "chat__message chat__message--user";
-    userMessage.textContent = text;
+    userMessage.textContent = inputText;
 
     const messagesContainer = document.querySelector(".chat__messages");
     messagesContainer.appendChild(userMessage);
@@ -70,29 +70,33 @@ translateButton.addEventListener("click", async() => {
 
     // Peticion ajax al backend
     try{
-        const response = await fetch("/api/traducir", {
+        const response = await fetch("/api/chatbot", {
             method: "POST",
             headers: {"Content-Type": "application/json"},
             body: JSON.stringify({
-                text,
-                targetLang
+                userId: userId,  // Puedes reemplazar esto con un ID real si lo deseas
+                message: inputText
             })
         });
         const data = await response.json();
 
-        //alert(data.translatedText);
+        //alert(data.reply);
 
         // Agregaré el mensaje de la IA al chat
         const aiMessage = document.createElement("div");
         aiMessage.className = "chat__message chat__message--bot";
-        aiMessage.textContent = data.translatedText;
+        aiMessage.textContent = data.reply;
 
         messagesContainer.appendChild(aiMessage);
         messagesContainer.scrollTop = messagesContainer.scrollHeight;  
+
+
+
     }catch(error){
         console.log("Error:", error);
     }
 
-    // Vaciar el input de tipo texto
-    inputText.value = "";
+        // Vaciar el input de tipo texto
+        input.value = "";
+        //console.log("limpio valor:", inputText.value);
 });

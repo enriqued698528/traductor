@@ -18,15 +18,18 @@
     </script>
     <link rel="stylesheet" href="./assets/css/styles.css">
     <script src="./assets/js/main.js" defer></script>
-    <link rel="icon" type="image/png" href="./assets/img/icon_translate.png">
-    <title>Chat de traducciones</title>
+    <link rel="icon" type="image/png" href="./assets/img/nutrition-plan.png">
+    <title>Chat de Negocios</title>
 </head>
 
 <body>
     <header class="chat__header">
         <div class="header__brand">
-            <img class="header__icon" src="./assets/img/icon_translate.png" alt="Traductor" />
-            <h1 class="header__title">Chat de Traducciones</h1>
+            <!-- <img class="header__icon" src="./assets/img/nutrition-plan.png" alt="NutritionPlan" /> -->
+            <a href="#" class="logo logo--footer">
+            <span class="logo__icon">🥗</span>
+            <span class="logo__text">Nutri<span class="logo__accent">Diaz</span></span>
+            </a>
         </div>
         <button
             type="button"
@@ -50,71 +53,11 @@
                 type="text"
                 id="inputText"
                 class="chat__input"
-                placeholder="¿Qué quieres traducir hoy?"
+                placeholder="¿Qué informacion necesitas?"
                 autocomplete="off"
             >
+            <button id="sendButton" class="chat__button" type="button">Enviar</button>
 
-            <div class="chat__inputs">
-                <select id="targetLang" class="chat__select" aria-label="Idioma de destino">
-                    <option value="ingles">Inglés</option>
-                    <option value="español">Español</option>
-                    <option value="frances">Francés</option>
-                    <option value="aleman">Alemán</option>
-                    <option value="italiano">Italiano</option>
-                    <option value="portugues">Portugués</option>
-                    <option value="neerlandes">Neerlandés</option>
-                    <option value="catalan">Catalán</option>
-                    <option value="gallego">Gallego</option>
-                    <option value="euskera">Euskera</option>
-                    <option value="rumano">Rumano</option>
-                    <option value="sueco">Sueco</option>
-                    <option value="noruego">Noruego</option>
-                    <option value="danes">Danés</option>
-                    <option value="finlandes">Finlandés</option>
-                    <option value="islandes">Islandés</option>
-                    <option value="polaco">Polaco</option>
-                    <option value="checo">Checo</option>
-                    <option value="eslovaco">Eslovaco</option>
-                    <option value="hungaro">Húngaro</option>
-                    <option value="griego">Griego</option>
-                    <option value="ruso">Ruso</option>
-                    <option value="ucraniano">Ucraniano</option>
-                    <option value="bulgaro">Búlgaro</option>
-                    <option value="serbio">Serbio</option>
-                    <option value="croata">Croata</option>
-                    <option value="esloveno">Esloveno</option>
-                    <option value="lituano">Lituano</option>
-                    <option value="leton">Letón</option>
-                    <option value="estonio">Estonio</option>
-                    <option value="turco">Turco</option>
-                    <option value="arabe">Árabe</option>
-                    <option value="hebreo">Hebreo</option>
-                    <option value="persa">Persa</option>
-                    <option value="hindi">Hindi</option>
-                    <option value="bengali">Bengalí</option>
-                    <option value="urdu">Urdu</option>
-                    <option value="tamil">Tamil</option>
-                    <option value="chino">Chino (simplificado)</option>
-                    <option value="chino tradicional">Chino (tradicional)</option>
-                    <option value="japones">Japonés</option>
-                    <option value="coreano">Coreano</option>
-                    <option value="vietnamita">Vietnamita</option>
-                    <option value="tailandes">Tailandés</option>
-                    <option value="indonesio">Indonesio</option>
-                    <option value="malayo">Malayo</option>
-                    <option value="tagalo">Tagalo (filipino)</option>
-                    <option value="suajili">Suajili</option>
-                    <option value="afrikaans">Afrikáans</option>
-                    <option value="latin">Latín</option>
-                    <option value="esperanto">Esperanto</option>
-                    <option value="nahuatl">Náhuatl</option>
-                    <option value="maya">Maya</option>
-                    <option value="quechua">Quechua</option>
-                    <option value="guarani">Guaraní</option>
-                </select>
-
-                <button id="translateButton" class="chat__button" type="button">Traducir</button>
-            </div>
         </div>
     </main>
 </body>
